@@ -4,7 +4,6 @@ env/
 
 
 data/
-notebook/exp.ipynb
 
 catboost_info/
 notebook/catboost_info/
