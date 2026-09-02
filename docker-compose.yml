@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  spaceship-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: spaceship_titanic_service
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
